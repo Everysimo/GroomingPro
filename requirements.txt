@@ -1,0 +1,15 @@
+Flask==3.0.0
+cryptography
+psycopg2-binary
+Flask-SQLAlchemy
+python-dotenv
+Flask-JWT-Extended
+Flask-Cors
+Flask-Migrate
+Flask-SocketIO
+simple-websocket
+eventlet
+requests
+gunicorn
+pytz
+Flask-Limiter

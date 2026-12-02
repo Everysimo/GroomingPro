@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Environment Variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Database
+*.sqlite3
+*.db
+*.db-journal
+
+# IDEs
+.idea/
+.vscode/
+PyCharmMiscProject.iml
+*.swp
+*.swo
+
+# Project Specific
+instance/
+# migrations/
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+*.pem
+bookings.txt
+worker.log
+out.txt
+reproduction_log*.txt

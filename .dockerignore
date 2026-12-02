@@ -1,0 +1,8 @@
+__pycache__
+*.pyc
+.git
+.env
+venv
+.idea
+server.py
+bookings.txt

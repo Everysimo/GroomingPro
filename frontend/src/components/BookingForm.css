@@ -1,0 +1,111 @@
+/* 
+ * BookingForm.css
+ * Modulo di stile per il form di prenotazione
+ * Implementa variabili CSS per il theming e animazioni custom
+ */
+
+/* Variabili CSS per il design system */
+:root {
+  /* Palette Colori */
+  --color-primary: #2563eb;       /* blue-600 - Azione principale */
+  --color-primary-hover: #1d4ed8; /* blue-700 - Hover stato */
+  --color-secondary: #4f46e5;     /* indigo-600 - Elementi secondari */
+  --color-success: #10b981;       /* green-500 - Conferma/Successo */
+  --color-warning: #f59e0b;       /* amber-500 - Attenzione */
+  --color-danger: #ef4444;        /* red-500 - Errore/Eliminazione */
+  
+  /* Sfondi e Superfici */
+  --bg-page: #f9fafb;             /* gray-50 - Sfondo pagina */
+  --bg-card: #ffffff;             /* white - Sfondo card */
+  
+  /* Spaziature e Dimensioni */
+  --radius-card: 1rem;            /* 16px - Arrotondamento card */
+  --radius-input: 0.75rem;        /* 12px - Arrotondamento input */
+  
+  /* Ombreggiature */
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* 
+ * Animazioni Custom 
+ * Utilizzate per le transizioni tra gli step e l'apparizione degli elementi
+ */
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Classi di utilità per animazioni */
+.animate-slide-in {
+  animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Stili specifici per la Progress Bar */
+.progress-line-fill {
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.step-indicator {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover effects avanzati per le card */
+.booking-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.booking-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Scrollbar personalizzata per le liste */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}

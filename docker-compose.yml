@@ -1,0 +1,58 @@
+services:
+  web:
+    build: .
+    develop:
+      watch:
+        - action: sync
+          path: ./app
+          target: /app/app
+          ignore:
+            - __pycache__/
+            - .git/
+        - action: sync
+          path: ./migrations
+          target: /app/migrations
+        - action: rebuild
+          path: requirements.txt
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      - APP_ENV=${APP_ENV:-local}
+      - DATABASE_URL=${DATABASE_URL:-postgresql://postgres:password@db:5432/petflow}
+      - PRIVATE_KEY_PATH=/app/private.pem
+      - WHATSAPP_PHONE_NUMBER_ID=${WHATSAPP_PHONE_NUMBER_ID}
+      - WHATSAPP_BUSINESS_ACCOUNT_ID=${WHATSAPP_BUSINESS_ACCOUNT_ID}
+      - WHATSAPP_ACCESS_TOKEN=${WHATSAPP_ACCESS_TOKEN}
+      - WHATSAPP_VERIFY_TOKEN=${WHATSAPP_VERIFY_TOKEN}
+      - WHATSAPP_FLOW_ID=${WHATSAPP_FLOW_ID}
+      # - PRIVATE_KEY_PASSPHRASE=... (se la tua chiave ha una password, scommenta e inseriscila qui)
+    volumes:
+      - ./app:/app/app
+      - ./migrations:/app/migrations
+      - ./private.pem:/app/private.pem:ro # Montiamo la chiave privata dal sistema host
+    depends_on:
+      - db
+    networks:
+      - pet-network
+
+  db:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: petflow
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    networks:
+      - pet-network
+
+networks:
+  pet-network:
+
+volumes:
+  postgres_data:
